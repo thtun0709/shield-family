@@ -1,14 +1,15 @@
 import { Navigate } from 'react-router-dom';
 import { ReactNode } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface ProtectedRouteProps {
   children: ReactNode;
 }
 
 export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const kidToken = localStorage.getItem('kidToken');
+  const { isAuthenticated } = useAuth();
 
-  if (!kidToken) {
+  if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
